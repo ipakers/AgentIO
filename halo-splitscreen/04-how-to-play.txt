@@ -1,0 +1,25 @@
+HALO 2 SPLIT-SCREEN (AlphaRing) - IT WORKS: HOW TO PLAY
+=======================================================
+Fix (2026-11-28): AlphaRing was loading fine all along; its menu button was
+the problem. The menu now opens with F8 (keyboard) or L3 + R3 (click both
+sticks in, controller 1). The old F4 / Start+Back don't work on this machine.
+(The help text inside the overlay still says F4 / Start+Back; ignore it.)
+
+EACH TIME
+1. Launch MCC, choose anti-cheat DISABLED.
+2. At the main menu: F8 or L3 + R3 opens the AlphaRing overlay.
+   Right stick moves the cursor, RB clicks.
+3. Players window: player 2 presses A on their controller to join.
+4. Splitscreen (menu bar): tick Override, pick 2 players
+   (the Home window says split-screen is Off until you do this).
+5. Start (or Close overlay) to close it.
+6. Campaigns > Halo 2 > pick a mission. Split-screen Halo 2 uses Classic
+   graphics.
+
+IN A MISSION
+- D-pad Down: each player's own spawn menu (optional).
+
+IF IT BREAKS AFTER AN MCC UPDATE
+- Check github.com/kirklandsig/AlphaRing/releases for a newer WTSAPI32.dll.
+- To undo the button change: alpha_ring_menu.cfg.agentio.bak in the
+  game's Win64 folder is the original.
