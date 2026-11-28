@@ -1,0 +1,54 @@
+HALO 2 SPLIT-SCREEN (AlphaRing) - STEP 01: CHECK, THEN INSTALL
+==============================================================
+Do all of this in Desktop Mode, in Konsole.
+Tip: open this file in the Steam Machine's browser and copy-paste each command
+(Konsole paste = Ctrl+Shift+V).
+
+Page with this file:
+  https://github.com/ipakers/AgentIO/tree/main/halo-splitscreen
+
+
+A. RUN THE CHECK (one command)
+------------------------------
+Copy-paste this into Konsole and press Enter:
+
+  curl -sL https://raw.githubusercontent.com/ipakers/AgentIO/main/halo-splitscreen/01-check.sh | bash
+
+It changes nothing. It looks at:
+  - the AlphaRing DLL (right size and checksum, right folder, no duplicate
+    lowercase copy)
+  - whether alpharing.log exists (proof the mod ever loaded)
+  - MCC's launch options and the Proton version
+  - whether the Visual C++ runtime (vcrun2022) is installed
+  - the Proton log, if you made one
+
+It prints a report and saves it to:  ~/agentio-halo-check.txt
+Tell me the lines marked  !!  (or take a photo of the screen).
+
+
+B. IF THE CHECK FINDS PROBLEMS (or everything looks fine but F4 still fails)
+----------------------------------------------------------------------------
+Reinstall with the mod's own installer. It downloads the latest DLL, backs up
+whatever it replaces, sets the launch options, and starts MCC directly so the
+anti-cheat launcher is skipped.
+
+1. Quit Steam completely (Steam menu > Exit). It must be closed, or the
+   launch options can't be changed.
+2. Copy-paste into Konsole:
+
+  curl -sL https://raw.githubusercontent.com/ipakers/AgentIO/main/halo-splitscreen/01-install.sh | bash
+
+3. Reopen Steam, launch MCC.
+4. At the main menu press F4 (or Back + Start on controller 1).
+   In the AlphaRing menu: right stick moves the cursor, RB clicks.
+   Each controller presses A to join. Close the menu, start a Halo 2 mission.
+
+To undo the install later:
+  python3 ~/agentio/install_linux.py --uninstall
+
+
+C. TELL ME
+----------
+- Did F4 open the AlphaRing menu?  yes / no
+- The  !!  lines from the check (A), if any.
+I'll put the next set of steps in this folder as 02-...
