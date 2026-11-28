@@ -1,0 +1,38 @@
+HALO 2 SPLIT-SCREEN (AlphaRing) - STEP 03: TRY DIFFERENT MENU BUTTONS
+=====================================================================
+
+WHAT STEP 02 SHOWED
+- AlphaRing starts cleanly: it recognises MCC 1.3528 (Steam), finds what it
+  needs and patches the game. No warnings that matter, no errors.
+  (The "only supports the steam version" warning is printed every time.)
+- So the mod is running; only the menu toggle isn't getting through.
+  F4 is also MCC's own key (it opened "MY GAME SESSION"), and Start+Back may
+  be swallowed by Steam Input. So: give AlphaRing different buttons.
+
+A. RUN IT (sets the new buttons)
+--------------------------------
+  cd ~/Desktop/HaloFix/AgentIO && ./run.sh
+
+It backs up alpha_ring_menu.cfg once, then sets:
+  keyboard:   F8
+  controller: L3 + R3  (click both sticks in, on controller 1)
+
+B. TEST
+-------
+1. Launch MCC (anti-cheat disabled). Wait for the main menu.
+2. Press F8. Then click both sticks in together on controller 1.
+3. If a window appears: it's AlphaRing. Right stick moves the cursor,
+   RB clicks. Each controller presses A to join. Close it, start Halo 2.
+4. Quit MCC (or keep playing if it worked!).
+
+C. RUN IT AGAIN AND TELL ME
+---------------------------
+  ./run.sh
+The second run shows whether the log is from this launch. Send a photo,
+and tell me: did F8 or L3+R3 open the menu?
+
+If neither worked, the next step (04) will be switching MCC to
+Proton Experimental, which the mod's author tests on newer Proton.
+
+To undo the button change: the backup is alpha_ring_menu.cfg.agentio.bak
+in the game's Win64 folder (step 04 can put it back).

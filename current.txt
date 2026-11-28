@@ -1,2 +1,2 @@
 # The script run.sh runs next (path from the repo root). Claude updates this.
-halo-splitscreen/02-log.sh
+halo-splitscreen/03-buttons.sh
