@@ -1,0 +1,36 @@
+HALO 2 SPLIT-SCREEN (AlphaRing) - STEP 02: READ THE MOD'S LOG
+=============================================================
+
+WHAT STEP 01 SHOWED
+- The DLL is right (AlphaRing v2.0.2, correct folder, no duplicate).
+- Launch options, Proton 9 and the Visual C++ runtime are all fine.
+- alpharing.log and alpha_ring_menu.cfg exist in the Win64 folder.
+  The mod creates both itself, so THE MOD IS LOADING. The question now is
+  why its menu doesn't open. Its log should say.
+  (Step 01's script choked on the spaces in the folder name when printing
+  the log; that's fixed here.)
+
+A. LAUNCH THE GAME ONCE MORE FIRST
+---------------------------------
+So the log is fresh: launch MCC (anti-cheat disabled), wait for the main
+menu, press F4 and Back + Start once each, then quit MCC.
+
+B. RUN THE LOG CHECK
+--------------------
+You already cloned the repo, so in Konsole:
+
+  cd ~/Desktop/HaloFix/AgentIO && git pull && bash halo-splitscreen/02-log.sh
+
+(Or without the clone:
+  curl -sL https://raw.githubusercontent.com/ipakers/AgentIO/main/halo-splitscreen/02-log.sh | bash )
+
+It changes nothing. It shows when the log was last written, the mod's key
+startup lines (version, "Initialized ...", any WARNING or ERROR), and the
+menu hotkey config. Saved to ~/agentio-halo-log.txt.
+
+C. TELL ME
+----------
+A photo of the output is perfect. The line to look for:
+  "AlphaRing disabled: this MCC build isn't supported"
+That would mean MCC updated past what this AlphaRing build knows, and the
+fix is a different build, not anything on your side.
