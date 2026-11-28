@@ -10,7 +10,11 @@ OUT=~/agentio-halo-03.txt
 echo "== AgentIO Halo step 03, $(date) =="
 if [ ! -f "$CFG" ]; then echo "!! no alpha_ring_menu.cfg (launch MCC once first)"; exit 1; fi
 [ -f "$CFG.agentio.bak" ] || { cp "$CFG" "$CFG.agentio.bak" && echo "Backed up the config to alpha_ring_menu.cfg.agentio.bak"; }
-sed -i -E 's/^open_menu_keyboard=.*/open_menu_keyboard=F8/; s/^open_menu_controller=.*/open_menu_controller=LEFT_THUMB+RIGHT_THUMB/' "$CFG"
+# Only rewrite when needed, so the file's time marks when the buttons were set.
+if ! grep -q '^open_menu_keyboard=F8$' "$CFG" || ! grep -q '^open_menu_controller=LEFT_THUMB+RIGHT_THUMB$' "$CFG"; then
+  sed -i -E 's/^open_menu_keyboard=.*/open_menu_keyboard=F8/; s/^open_menu_controller=.*/open_menu_controller=LEFT_THUMB+RIGHT_THUMB/' "$CFG"
+  echo "Set the new menu buttons."
+fi
 echo
 echo "-- Menu buttons now:"
 grep -E '^open_menu' "$CFG" | sed 's/^/   /'
