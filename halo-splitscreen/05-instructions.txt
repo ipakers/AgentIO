@@ -1,0 +1,18 @@
+HALO MCC - STEP 05: SKIP THE STARTUP INTRO VIDEO
+================================================
+MCC plays an intro video at every launch. It's one file in MCC/Content/Movies
+(FMS_logo_microsoft... .bk2). Renaming it skips the video. It's reversible,
+and an MCC update may put the file back (then just run this again).
+
+TURN THE INTRO OFF
+  cd ~/Desktop/HaloFix/AgentIO && ./run.sh
+
+PUT IT BACK
+  ./run.sh undo
+
+Then launch MCC and see if it goes straight to the menu. If an intro still
+plays, send me a photo of the "Videos in the folder now" list.
+
+MISSION CUTSCENES (in a campaign) aren't files you remove: they're skipped
+in the game, with the skip prompt MCC shows when you press a button
+during the cutscene.
